@@ -1,9 +1,9 @@
 const CONFIG = {
-  winDownloadUrl: "https://github.com",
-  macDownloadUrl: "https://github.com",
-  paypal: "твой_email_paypal@example.com",
-  yoomoney: "41001XXXXXXXXXX",
-  contact: "@твой_telegram | твой_email@example.com"
+  winDownloadUrl: "https://github.com/safaralex-ars/Global-Address-Book-to-Excel/releases/download/OAB_to_Excel_converter/OAB_Converter_Windows.1.zip",
+  macDownloadUrl: "https://github.com/safaralex-ars/Global-Address-Book-to-Excel/releases/download/OAB_to_Excel_converter/OAB_Converter_macOS.1.zip",
+  paypal: "safarisalex@mail.ru",
+  yoomoney: "410014177234565",
+  contact: "@alexfox75 telegram | safar.alex@gmail.com"
 };
 
 document.getElementById("linkWin").href = CONFIG.winDownloadUrl;
