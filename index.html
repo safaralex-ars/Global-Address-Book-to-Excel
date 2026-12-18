@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OAB to Excel (.XLSX) Converter — Windows & macOS</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #10b981;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 24px 0; border-bottom: 1px solid var(--border);
+    }
+    .logo { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; }
+    .logo span { color: var(--accent); }
+    .lang-btn {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    .lang-btn:hover { border-color: var(--primary); }
+    .hero { text-align: center; padding: 64px 0 48px; }
+    .badge {
+      display: inline-block; background: rgba(16, 185, 129, 0.15); color: var(--accent);
+      padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 16px;
+    }
+    h1 { font-size: 2.5rem; line-height: 1.2; margin-bottom: 16px; }
+    .subtitle { color: var(--muted); font-size: 1.15rem; max-width: 680px; margin: 0 auto 32px; }
+    .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px;
+      border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 1rem;
+      transition: 0.2s; border: none; cursor: pointer;
+    }
+    .btn-win { background: var(--primary); color: #fff; }
+    .btn-win:hover { background: var(--primary-hover); }
+    .btn-mac { background: var(--card); color: #fff; border: 1px solid var(--border); }
+    .btn-mac:hover { border-color: #fff; }
+    .demo-hint { margin-top: 14px; font-size: 0.9rem; color: var(--muted); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px; margin: 40px 0;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px;
+    }
+    .card h3 { margin-bottom: 10px; font-size: 1.15rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    section { padding: 40px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.75rem; margin-bottom: 24px; }
+    .steps { display: grid; gap: 16px; }
+    .step {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px; display: flex; gap: 16px; align-items: flex-start;
+    }
+    .step-num {
+      background: var(--primary); color: #fff; width: 32px; height: 32px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; flex-shrink: 0;
+    }
+    .pay-box {
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 1px solid var(--primary); border-radius: 16px; padding: 32px;
+    }
+    .price-tag { font-size: 2rem; font-weight: 800; color: var(--accent); margin: 8px 0 20px; }
+    .req-row {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 10px; background: rgba(15, 23, 42, 0.7); padding: 12px 16px;
+      border-radius: 10px; border: 1px solid var(--border); margin-bottom: 12px;
+    }
+    .copy-btn {
+      background: var(--border); color: var(--text); border: none;
+      padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem;
+    }
+    .copy-btn:hover { background: var(--primary); }
+    footer {
+      text-align: center; padding: 32px 0; color: var(--muted);
+      border-top: 1px solid var(--border); font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="logo">OAB<span>2</span>XLSX</div>
+    <button class="lang-btn" id="langToggle" onclick="toggleLang()">RU / EN</button>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="badge" data-i18n="badge">100% Offline • Windows & macOS</div>
+      <h1 data-i18n="title">Convert Outlook .OAB Address Books to Clean Excel (.XLSX)</h1>
+      <p class="subtitle" data-i18n="subtitle">
+        Extract corporate contacts and distribution lists from Microsoft Exchange Offline Address Book (.oab v4) files locally on your computer without uploading sensitive data anywhere.
+      </p>
+      <div class="btn-group">
+        <a id="linkWin" href="#" class="btn btn-win">⬇ <span data-i18n="dlWin">Download for Windows (.exe)</span></a>
+        <a id="linkMac" href="#" class="btn btn-mac">⬇ <span data-i18n="dlMac">Download for macOS (.app)</span></a>
+      </div>
+      <p class="demo-hint" data-i18n="demoHint">Includes free demo mode (exports first 15 rows to verify compatibility).</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3 data-i18n="f1Title">🔒 Complete Privacy</h3>
+        <p data-i18n="f1Desc">All decoding runs 100% locally on your machine. Your company's Global Address List never leaves your PC or Mac.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="f2Title">🔍 Smart .OAB Auto-Finder</h3>
+        <p data-i18n="f2Desc">Automatically locates hidden Outlook profile folders on Windows and macOS and sorts found .oab files by size.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="f3Title">📊 Clean Multi-Sheet Excel</h3>
+        <p data-i18n="f3Desc">Separates users and mailing lists into dedicated Users and Lists worksheets that open cleanly in Excel.</p>
+      </div>
+    </div>
+
+    <section>
+      <h2 data-i18n="howTitle">How to Use & Launch</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <strong data-i18n="s1Title">Launch the App</strong>
+            <p style="color: var(--muted);" data-i18n="s1Desc">
+              Windows: Extract and run OAB_Converter.exe (click "More info -> Run anyway" if SmartScreen appears).<br>
+              macOS: Move OAB_Converter.app to Applications, right-click (Control + Click) -> Open on first launch.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <strong data-i18n="s2Title">Find & Convert .OAB</strong>
+            <p style="color: var(--muted);" data-i18n="s2Desc">
+              Click "Auto-find .oab" and choose the largest file (usually udetails.oab). Click "Convert to .xlsx" and keep the window open until finished.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <strong data-i18n="s3Title">Unlock Unlimited Export</strong>
+            <p style="color: var(--muted);" data-i18n="s3Desc">
+              Copy your Device ID from the bottom of the app window, complete the annual subscription payment below, and paste your license key.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="pay-box">
+        <h2 style="margin-bottom: 6px;" data-i18n="buyTitle">Annual Subscription License</h2>
+        <p style="color: var(--muted);" data-i18n="buySub">Unlimited row export for 1 year on your device.</p>
+        <div class="price-tag" data-i18n="price">$19 / year  •  1 500 ₽ / год</div>
+
+        <div class="req-row">
+          <div><strong>PayPal:</strong> <span id="valPaypal"></span></div>
+          <button class="copy-btn" onclick="copyText('valPaypal')" data-i18n="copy">Copy</button>
+        </div>
+        <div class="req-row">
+          <div><strong>YooMoney / ЮMoney:</strong> <span id="valYoo"></span></div>
+          <button class="copy-btn" onclick="copyText('valYoo')" data-i18n="copy">Copy</button>
+        </div>
+        <div class="req-row">
+          <div><strong data-i18n="contactLbl">Send Device ID & Receipt to:</strong> <span id="valContact"></span></div>
+          <button class="copy-btn" onclick="copyText('valContact')" data-i18n="copy">Copy</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 OAB to Excel Converter. All rights reserved.
+  </footer>
+</div>
+
+<script>
+  // === ВПИШИ СВОИ ССЫЛКИ И РЕКВИЗИТЫ ЗДЕСЬ ===
+  const CONFIG = {
+    winDownloadUrl: "https://github.com/safaralex-ars/Global-Address-Book-to-Excel/releases/download/OAB_to_Excel_converter/OAB_Converter_Windows.1.zip",
+    macDownloadUrl: "https://github.com/safaralex-ars/Global-Address-Book-to-Excel/releases/download/OAB_to_Excel_converter/OAB_Converter_macOS.1.zip",
+    paypal: "safarisalex@mail.ru",
+    yoomoney: "410014177234565",
+    contact: "@alexfox75 | safar.alex@gmail.com"
+  };
+
+  document.getElementById("linkWin").href = CONFIG.winDownloadUrl;
+  document.getElementById("linkMac").href = CONFIG.macDownloadUrl;
+  document.getElementById("valPaypal").textContent = CONFIG.paypal;
+  document.getElementById("valYoo").textContent = CONFIG.yoomoney;
+  document.getElementById("valContact").textContent = CONFIG.contact;
+
+  const I18N = {
+    en: {
+      badge: "100% Offline • Windows & macOS",
+      title: "Convert Outlook .OAB Address Books to Clean Excel (.XLSX)",
+      subtitle: "Extract corporate contacts and distribution lists from Microsoft Exchange Offline Address Book (.oab v4) files locally on your computer without uploading sensitive data anywhere.",
+      dlWin: "Download for Windows (.exe)",
+      dlMac: "Download for macOS (.app)",
+      demoHint: "Includes free demo mode (exports first 15 rows to verify compatibility).",
+f1Title: "🔒 Complete Privacy",
+f1Desc: "All decoding runs 100% locally on your machine. Your company's Global Address List never leaves your PC or Mac.",
+f2Title: "🔍 Smart .OAB Auto-Finder",
+f2Desc: "Automatically locates hidden Outlook profile folders on Windows and macOS and sorts found .oab files by size.",
+f3Title: "📊 Clean Multi-Sheet Excel",
+f3Desc: "Separates users and mailing lists into dedicated Users and Lists worksheets that open cleanly in Excel.",
+howTitle: "How to Use & Launch",
+s1Title: "Launch the App",
+s1Desc: "Windows: Extract and run OAB_Converter.exe (click 'More info -> Run anyway' if SmartScreen appears). macOS: Move OAB_Converter.app to Applications, right-click (Control + Click) -> Open on first launch.",
+s2Title: "Find & Convert .OAB",
+s2Desc: "Click 'Auto-find .oab' and choose the largest file (usually udetails.oab). Click 'Convert to .xlsx' and keep the window open until finished.",
+s3Title: "Unlock Unlimited Export",
+s3Desc: "Copy your Device ID from the bottom of the app window, complete the annual subscription payment below, and paste your license key.",
+buyTitle: "Annual Subscription License",
+buySub: "Unlimited row export for 1 year on your device.",
+price: "$19 / year  •  1 500 ₽ / год",
+contactLbl: "Send Device ID & Receipt to:",
+copy: "Copy",
+copied: "Copied!"
+},
+ru: {
+badge: "100% Офлайн • Windows и macOS",
+title: "Конвертер адресных книг Outlook .OAB в Excel (.XLSX)",
+subtitle: "Извлекайте корпоративные контакты и списки рассылки из файлов автономной адресной книги Microsoft Exchange (.oab v4) локально на вашем ПК без загрузки данных в интернет.",
+dlWin: "Скачать для Windows (.exe)",
+dlMac: "Скачать для macOS (.app)",
+demoHint: "Встроен бесплатный демо-режим (выгружает первые 15 строк для проверки файла).",
+f1Title: "🔒 Полная конфиденциальность",
+f1Desc: "Вся обработка проходит строго на вашем устройстве. Корпоративная адресная книга никуда не передаётся.",
+f2Title: "🔍 Умный автопоиск .OAB",
+f2Desc: "Программа сама находит скрытые папки профилей Outlook на Windows и macOS и сортирует файлы по размеру.",
+f3Title: "📊 Чистый Excel на два листа",
+f3Desc: "Контакты и списки рассылки разделяются на вкладки Users и Lists и открываются в Excel без ошибок.",
+howTitle: "Инструкция по запуску и работе",
+s1Title: "Запуск программы",
+s1Desc: "Windows: распакуйте и запустите OAB_Converter.exe (при окне SmartScreen нажмите «Подробнее -> Выполнить в любом случае»). macOS: перенесите в Программы, при первом запуске нажмите правой кнопкой мыши -> Открыть.",
+s2Title: "Поиск и конвертация .OAB",
+s2Desc: "Нажмите «Найти .oab на ПК» и выберите самый большой файл (обычно udetails.oab). Нажмите «Конвертировать в .xlsx» и дождитесь завершения.",
+s3Title: "Активация годовой подписки",
+s3Desc: "Скопируйте ваш ID устройства внизу окна программы, оплатите подписку по реквизитам ниже и вставьте полученный ключ.",
+buyTitle: "Годовая подписка (Безлимит)",
+buySub: "Выгрузка всех записей без ограничений в течение 1 года.",
+price: "1 500 ₽ / год  •  $19 / year",
+contactLbl: "Отправьте ID устройства и чек:",
+copy: "Копировать",
+copied: "Скопировано!"
+}
+};
+let currentLang = "en";
+function toggleLang() {
+currentLang = currentLang === "en" ? "ru" : "en";
+document.querySelectorAll("[data-i18n]").forEach(el => {
+const key = el.getAttribute("data-i18n");
+if (I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
+});
+}
+function copyText(elementId) {
+const text = document.getElementById(elementId).textContent;
+navigator.clipboard.writeText(text);
+alert(I18N[currentLang].copied + " " + text);
+}
+
